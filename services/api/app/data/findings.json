@@ -1,0 +1,62 @@
+[
+  {
+    "id": "finding-authentic-official",
+    "creator_id": "creator-maya-chen",
+    "scenario_id": "authentic-official-video",
+    "platform": "YouTube",
+    "account_name": "@MayaTech",
+    "content_title": "NovaPhone X: My honest review",
+    "content_type": "Official creator video",
+    "summary": "Published from Maya's registered YouTube account and matches registered content.",
+    "detected_at": "2026-06-23T00:40:00Z",
+    "preview_label": "Official product review",
+    "expected_classification": "AUTHENTIC",
+    "expected_risk": "LOW",
+    "status": "PENDING_ANALYSIS"
+  },
+  {
+    "id": "finding-unauthorized-reupload",
+    "creator_id": "creator-maya-chen",
+    "scenario_id": "unauthorized-video-reupload",
+    "platform": "Facebook",
+    "account_name": "TechClipsDaily",
+    "content_title": "MayaTech NovaPhone review \u2014 full clip",
+    "content_type": "Reuploaded registered content",
+    "summary": "Strong media match, but the publishing account is not registered or authorized.",
+    "detected_at": "2026-06-23T00:48:00Z",
+    "preview_label": "Copied review clip",
+    "expected_classification": "UNAUTHORIZED_REUPLOAD",
+    "expected_risk": "MEDIUM",
+    "status": "PENDING_ANALYSIS"
+  },
+  {
+    "id": "finding-suspicious-account",
+    "creator_id": "creator-maya-chen",
+    "scenario_id": "suspicious-similar-account",
+    "platform": "Instagram",
+    "account_name": "@MayaTech_Official2026",
+    "content_title": "Important announcement from Maya",
+    "content_type": "Similar username and inconclusive media",
+    "summary": "The account name imitates MayaTech, while available media evidence is inconclusive.",
+    "detected_at": "2026-06-23T00:56:00Z",
+    "preview_label": "Unverified announcement",
+    "expected_classification": "SUSPICIOUS",
+    "expected_risk": "MEDIUM",
+    "status": "PENDING_ANALYSIS"
+  },
+  {
+    "id": "finding-fake-sponsorship",
+    "creator_id": "creator-maya-chen",
+    "scenario_id": "fake-crypto-sponsorship",
+    "platform": "TikTok",
+    "account_name": "@MayaTechRewards",
+    "content_title": "MayaTech reveals her guaranteed crypto strategy",
+    "content_type": "Fake sponsorship using cloned face and voice",
+    "summary": "An unofficial account promotes an unregistered crypto sponsor using Maya's identity.",
+    "detected_at": "2026-06-23T01:05:00Z",
+    "preview_label": "Fake crypto promotion",
+    "expected_classification": "LIKELY_DEEPFAKE",
+    "expected_risk": "CRITICAL",
+    "status": "PENDING_ANALYSIS"
+  }
+]

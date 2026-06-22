@@ -1,0 +1,220 @@
+[
+  {
+    "scenario_id": "authentic-official-video",
+    "official_source": true,
+    "fingerprint_match": 98,
+    "face_match": 97,
+    "voice_match": 96,
+    "sponsorship_valid": true,
+    "deepfake_probability": 4,
+    "facial_manipulation_score": 3,
+    "voice_clone_score": 4,
+    "lip_sync_anomaly_score": 5,
+    "authenticity_score": 96,
+    "classification": "AUTHENTIC",
+    "risk": "LOW",
+    "registry_evidence": [
+      {
+        "label": "Source account",
+        "value": "Official and registered",
+        "state": "positive",
+        "explanation": "Published by Maya's verified YouTube account."
+      },
+      {
+        "label": "Media fingerprint",
+        "value": "98% match",
+        "state": "positive",
+        "explanation": "Matches a registered original video."
+      },
+      {
+        "label": "Sponsorship",
+        "value": "Approved",
+        "state": "positive",
+        "explanation": "NovaPhone is an active registered sponsor."
+      }
+    ],
+    "ai_evidence": [
+      {
+        "label": "Deepfake probability",
+        "value": "4%",
+        "state": "positive",
+        "explanation": "No meaningful synthetic-media indicators were simulated."
+      },
+      {
+        "label": "Audio-visual consistency",
+        "value": "Consistent",
+        "state": "positive",
+        "explanation": "Lip sync and voice characteristics align with the registered reference."
+      }
+    ],
+    "rationale": "Official source, registered sponsorship, strong content match, and low simulated manipulation indicators."
+  },
+  {
+    "scenario_id": "unauthorized-video-reupload",
+    "official_source": false,
+    "fingerprint_match": 94,
+    "face_match": 96,
+    "voice_match": 95,
+    "sponsorship_valid": true,
+    "deepfake_probability": 6,
+    "facial_manipulation_score": 5,
+    "voice_clone_score": 4,
+    "lip_sync_anomaly_score": 7,
+    "authenticity_score": 91,
+    "classification": "UNAUTHORIZED_REUPLOAD",
+    "risk": "MEDIUM",
+    "registry_evidence": [
+      {
+        "label": "Source account",
+        "value": "Not registered",
+        "state": "warning",
+        "explanation": "The publishing account is not an approved MayaTech account."
+      },
+      {
+        "label": "Media fingerprint",
+        "value": "94% match",
+        "state": "positive",
+        "explanation": "The media closely matches a registered original."
+      },
+      {
+        "label": "Authorization",
+        "value": "No authorization recorded",
+        "state": "warning",
+        "explanation": "The registry contains no distribution approval for this account."
+      }
+    ],
+    "ai_evidence": [
+      {
+        "label": "Deepfake probability",
+        "value": "6%",
+        "state": "positive",
+        "explanation": "The media appears authentic rather than synthetically manipulated."
+      },
+      {
+        "label": "Editing indicators",
+        "value": "Minor compression",
+        "state": "neutral",
+        "explanation": "Differences are consistent with reposting and compression."
+      }
+    ],
+    "rationale": "The content appears authentic and matches a registered original, but it was redistributed by an unapproved account."
+  },
+  {
+    "scenario_id": "suspicious-similar-account",
+    "official_source": false,
+    "fingerprint_match": 22,
+    "face_match": 67,
+    "voice_match": 44,
+    "sponsorship_valid": false,
+    "deepfake_probability": 48,
+    "facial_manipulation_score": 51,
+    "voice_clone_score": 43,
+    "lip_sync_anomaly_score": 49,
+    "authenticity_score": 52,
+    "classification": "SUSPICIOUS",
+    "risk": "MEDIUM",
+    "registry_evidence": [
+      {
+        "label": "Source account",
+        "value": "Similar but unofficial",
+        "state": "warning",
+        "explanation": "The username imitates MayaTech but is not registered."
+      },
+      {
+        "label": "Media fingerprint",
+        "value": "22% match",
+        "state": "neutral",
+        "explanation": "No reliable match to registered content was found."
+      },
+      {
+        "label": "Identity representation",
+        "value": "Possible",
+        "state": "warning",
+        "explanation": "Some visual similarity exists, but evidence is not conclusive."
+      }
+    ],
+    "ai_evidence": [
+      {
+        "label": "Deepfake probability",
+        "value": "48%",
+        "state": "warning",
+        "explanation": "The simulated model is inconclusive."
+      },
+      {
+        "label": "Manual review",
+        "value": "Required",
+        "state": "warning",
+        "explanation": "Conflicting signals should be escalated to a human reviewer."
+      }
+    ],
+    "rationale": "An unofficial lookalike account and conflicting model evidence require manual review."
+  },
+  {
+    "scenario_id": "fake-crypto-sponsorship",
+    "official_source": false,
+    "fingerprint_match": 31,
+    "face_match": 96,
+    "voice_match": 89,
+    "sponsorship_valid": false,
+    "deepfake_probability": 94,
+    "facial_manipulation_score": 91,
+    "voice_clone_score": 88,
+    "lip_sync_anomaly_score": 82,
+    "authenticity_score": 11,
+    "classification": "LIKELY_DEEPFAKE",
+    "risk": "CRITICAL",
+    "registry_evidence": [
+      {
+        "label": "Source account",
+        "value": "Not registered",
+        "state": "danger",
+        "explanation": "@MayaTechRewards is not an official MayaTech account."
+      },
+      {
+        "label": "Face representation",
+        "value": "96% match",
+        "state": "danger",
+        "explanation": "The content strongly represents Maya, but this does not prove authenticity."
+      },
+      {
+        "label": "Voice representation",
+        "value": "89% match",
+        "state": "danger",
+        "explanation": "The voice resembles Maya's registered reference."
+      },
+      {
+        "label": "Sponsor validation",
+        "value": "Unregistered sponsor",
+        "state": "danger",
+        "explanation": "The crypto brand is not an approved MayaTech partner."
+      }
+    ],
+    "ai_evidence": [
+      {
+        "label": "Deepfake probability",
+        "value": "94%",
+        "state": "danger",
+        "explanation": "Strong simulated synthetic-media indicators are present."
+      },
+      {
+        "label": "Facial manipulation",
+        "value": "91%",
+        "state": "danger",
+        "explanation": "Simulated frame analysis indicates facial manipulation."
+      },
+      {
+        "label": "Voice cloning",
+        "value": "88%",
+        "state": "danger",
+        "explanation": "Simulated acoustic analysis indicates likely voice cloning."
+      },
+      {
+        "label": "Lip-sync anomaly",
+        "value": "82%",
+        "state": "danger",
+        "explanation": "Simulated audio-visual timing is inconsistent."
+      }
+    ],
+    "rationale": "The content represents the insured creator, originates from an unofficial account, names an unregistered sponsor, and has strong simulated manipulation indicators."
+  }
+]

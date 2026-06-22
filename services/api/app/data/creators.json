@@ -1,0 +1,50 @@
+[
+  {
+    "id": "creator-maya-chen",
+    "name": "Maya Chen",
+    "brand_name": "MayaTech",
+    "initials": "MC",
+    "website": "https://mayatech.example",
+    "email": "security@mayatech.example",
+    "bio": "Consumer technology creator focused on practical reviews, digital safety, and responsible AI.",
+    "verification_status": "VERIFIED",
+    "registered_at": "2026-06-18T09:30:00Z",
+    "official_accounts": [
+      {
+        "platform": "YouTube",
+        "handle": "@MayaTech",
+        "url": "https://youtube.example/@MayaTech",
+        "verified": true
+      },
+      {
+        "platform": "TikTok",
+        "handle": "@MayaTechOfficial",
+        "url": "https://tiktok.example/@MayaTechOfficial",
+        "verified": true
+      },
+      {
+        "platform": "Instagram",
+        "handle": "@MayaTech",
+        "url": "https://instagram.example/MayaTech",
+        "verified": true
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "NovaPhone",
+        "category": "Consumer electronics",
+        "status": "ACTIVE"
+      },
+      {
+        "name": "CloudPeak",
+        "category": "Cloud software",
+        "status": "ACTIVE"
+      },
+      {
+        "name": "LumiCam",
+        "category": "Camera equipment",
+        "status": "ACTIVE"
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "content-novaphone-review",
+    "creator_id": "creator-maya-chen",
+    "title": "NovaPhone X Product Review",
+    "content_type": "VIDEO",
+    "original_platform": "YouTube",
+    "source_url": "https://youtube.example/watch/novaphone-review",
+    "registered_at": "2026-06-18T10:00:00Z",
+    "sha256": "6e43b9f2a8120e31c64f15c72ade4f0ea7884facfd6d8845ca5f3ecf9d21a904",
+    "video_fingerprint": "vidfp_cts_9f2a_84c1_10e3",
+    "audio_fingerprint": "audfp_cts_2c10_e983_7a41",
+    "face_reference_status": "REGISTERED",
+    "voice_reference_status": "REGISTERED"
+  },
+  {
+    "id": "content-security-announcement",
+    "creator_id": "creator-maya-chen",
+    "title": "Creator Security Announcement",
+    "content_type": "VIDEO",
+    "original_platform": "TikTok",
+    "source_url": "https://tiktok.example/video/security-announcement",
+    "registered_at": "2026-06-19T06:45:00Z",
+    "sha256": "5a83ed51d23a09ec8b748ca3df122d5ef0648709727617b30ed7035c860fcf49",
+    "video_fingerprint": "vidfp_cts_4c73_aa01_5ed0",
+    "audio_fingerprint": "audfp_cts_f80a_78b4_1dc2",
+    "face_reference_status": "REGISTERED",
+    "voice_reference_status": "REGISTERED"
+  },
+  {
+    "id": "content-lumicam-tour",
+    "creator_id": "creator-maya-chen",
+    "title": "LumiCam Studio Tour",
+    "content_type": "VIDEO",
+    "original_platform": "Instagram",
+    "source_url": "https://instagram.example/reel/lumicam-tour",
+    "registered_at": "2026-06-20T04:10:00Z",
+    "sha256": "9c09148ea1bdc67da06e1dd08e763eaf641b6e81d2c8803e7aaf0d17269fead0",
+    "video_fingerprint": "vidfp_cts_113e_d1b4_6a79",
+    "audio_fingerprint": "audfp_cts_a725_8bc9_4120",
+    "face_reference_status": "REGISTERED",
+    "voice_reference_status": "REGISTERED"
+  }
+]
