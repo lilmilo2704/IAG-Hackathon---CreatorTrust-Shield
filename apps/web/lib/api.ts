@@ -1,5 +1,6 @@
 import type {
   ClaimAssessment,
+  ClaimState,
   ClaimLosses,
   Creator,
   Incident,
@@ -48,5 +49,9 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ incident_id: incidentId, losses }),
     }),
+  claim: (incidentId: string) =>
+    request<ClaimAssessment>(`/claims/${incidentId}`),
+  claimState: (incidentId: string) =>
+    request<ClaimState>(`/claims/${incidentId}/state`),
   reset: () => request<{ status: string }>("/demo/reset", { method: "POST" }),
 };

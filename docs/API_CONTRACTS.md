@@ -44,6 +44,14 @@ Supported demonstration action names:
 
 ## Claims
 
+`GET /claims/{incident_id}`
+
+Returns the stored in-memory claim assessment, or `404` before assessment.
+
+`GET /claims/{incident_id}/state`
+
+Returns `{ "assessment": null }` before assessment or the stored in-memory assessment after assessment. This is used by the frontend to preserve normal navigation without treating an unassessed claim as an error.
+
 `POST /claims/assess`
 
 Request example:

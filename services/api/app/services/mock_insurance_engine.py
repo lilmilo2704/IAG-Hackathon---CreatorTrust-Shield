@@ -8,6 +8,10 @@ from app.services.demo_state import state
 COVERAGE_RATE = 0.8
 
 
+def get_claim(incident_id: str) -> ClaimAssessment | None:
+    return state.claims.get(incident_id)
+
+
 def assess_claim(request: ClaimAssessmentRequest) -> ClaimAssessment:
     incident = state.incidents.get(request.incident_id)
     if incident is None:

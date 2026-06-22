@@ -1,75 +1,155 @@
 # Five-Minute Demo Script
 
-## 0:00–0:40 — Problem and product
+## Goal
 
-“Creators can lose sponsorships, revenue, and reputation when their face or voice is used in deepfake content. CreatorTrust Shield combines a trusted creator registry, AI analysis, incident response, and cyber-insurance support.”
+Show that CreatorTrust Shield is a registry-led creator identity protection and cyber-insurance workflow, not a generic video deepfake detector.
 
-## 0:40–1:20 — Trusted registry
+## Pre-Demo Setup
 
-Open **Registry**.
+1. Start backend and frontend.
+2. Open `http://localhost:3000/dashboard`.
+3. Confirm the header shows `API connected`.
+4. Click `Reset demo` in the left navigation and confirm.
+5. Keep browser zoom at 100 percent.
 
-Show Maya Chen’s:
+## 0:00-0:35 - Product Framing
 
-- verified identity;
-- official social accounts;
-- approved sponsors;
-- registered content;
-- simulated hashes, fingerprints, face reference, and voice reference.
+Click path: `/dashboard`
 
-Explain that this registry is the source of truth.
+Narration:
 
-## 1:20–2:00 — Monitoring
+> CreatorTrust Shield protects creators from AI identity abuse. The key idea is a trusted creator registry: official accounts, sponsors, original content, and identity references are registered before monitoring begins. The product then combines registry evidence, simulated AI analysis, response workflow, and cyber-insurance eligibility review.
 
-Open **Monitoring** and click **Run monitoring scan**.
+Expected result:
 
-Point out that the prototype uses deterministic prepared findings rather than live crawling.
+- Dashboard shows Maya Chen / MayaTech as a verified fictional creator.
+- Protection status is `Registry verified`.
+- Active exposure highlights the critical fake-sponsorship scenario.
 
-Show four outcomes, proving the platform is not a binary detector:
+Fallback:
 
-- authentic official content;
-- unauthorized reupload;
-- suspicious similar account;
-- likely deepfake fake sponsorship.
+- If the API badge says unavailable, click it to retry. If it remains unavailable, restart the FastAPI service and reload.
 
-## 2:00–3:15 — Analysis
+## 0:35-1:15 - Trusted Registry
 
-Open **Fake crypto sponsorship** and click **Run CreatorTrust analysis**.
+Click path: `Trusted registry`
 
-Explain the two evidence streams:
+Narration:
 
-1. Registry evidence: unofficial source, unregistered sponsor, face/voice representation.
-2. Conceptual AI evidence: manipulation, voice-clone, and lip-sync scores.
+> This is the source of truth. Maya has registered official publishing accounts, approved sponsors, original media, and simulated hashes and fingerprints. These are deterministic prototype values, but they show the boundaries that later real fingerprint, face, and voice services would replace.
 
-Show the final result: `LIKELY_DEEPFAKE`, `CRITICAL`.
+Expected result:
 
-## 3:15–4:10 — Incident response
+- Verified identity card appears.
+- Official accounts: YouTube, TikTok, Instagram.
+- Approved sponsors: NovaPhone, CloudPeak, LumiCam.
+- Three original videos show simulated SHA-256, video fingerprints, audio fingerprints, face reference, and voice reference.
 
-Open the incident.
+Fallback:
 
-Demonstrate:
+- If registry data fails to load, confirm backend health at `http://localhost:8000/api/v1/health`.
 
-- evidence package;
-- takedown request preparation;
-- sponsor notification preparation;
-- incident response;
-- insurer escalation.
+## 1:15-2:00 - Monitoring Scan
 
-Clarify that external delivery is simulated.
+Click path: `Monitoring` -> `Run monitoring scan`
 
-## 4:10–5:00 — Insurance assessment
+Narration:
 
-Open **Claim assessment**.
+> This scan is not live crawling. It loads four deterministic prepared findings so the judges can see the full classification range every time.
 
-Enter financial losses and assess the claim.
+Expected result:
 
-Show:
+- Scan progress runs briefly.
+- Four findings appear:
+  - Official creator video: `AUTHENTIC`, `LOW`.
+  - Unofficial reupload: `UNAUTHORIZED_REUPLOAD`, `MEDIUM`.
+  - Similar username announcement: `SUSPICIOUS`, `MEDIUM`.
+  - Fake crypto sponsorship: `LIKELY_DEEPFAKE`, `CRITICAL`.
 
-- covered event;
-- verified incident;
-- claimed loss;
-- estimated eligible amount;
-- `ELIGIBLE_FOR_REVIEW`.
+Fallback:
 
-Close with:
+- If no findings appear, click `Run monitoring scan` once more.
+- Duplicate clicks while scanning are disabled.
 
-“CreatorTrust Shield does not claim perfect deepfake detection. It combines AI evidence with a trusted identity registry to help creators detect, respond, recover, and substantiate insured loss.”
+## 2:00-3:00 - Threat Analysis
+
+Click path: on the TikTok fake sponsorship card, click `Analyse finding` -> `Run CreatorTrust analysis`
+
+Narration:
+
+> Analysis is deliberately split into two evidence streams. Registry evidence checks source, fingerprint, identity representation, and sponsor authorization. Simulated AI evidence estimates manipulation, voice cloning, and lip-sync anomalies. A high face or voice match means the media appears to represent Maya. It does not prove authenticity.
+
+Expected result:
+
+- Final classification: `LIKELY_DEEPFAKE`.
+- Risk: `CRITICAL`.
+- Deepfake probability: `94%`.
+- Face match: `96%`.
+- Voice match: `89%`.
+- Sponsor validation: unregistered sponsor.
+
+Fallback:
+
+- If this route is opened before a scan, click `Run CreatorTrust analysis`; the page will load the deterministic scan state and retry.
+- If an unknown finding ID is opened, use `Back to monitoring`.
+
+## 3:00-4:05 - Incident Response
+
+Click path: `Open incident response`
+
+Narration:
+
+> The incident report turns evidence into action. These buttons are simulated workflow actions; they do not send real takedown requests, sponsor messages, or insurer submissions.
+
+Click these actions:
+
+1. `Generate evidence package`
+2. `Prepare takedown request`
+3. `Prepare sponsor notification`
+4. `Start incident response`
+5. `Escalate to insurer`
+
+Expected result:
+
+- Each action becomes completed and cannot be duplicated.
+- Incident status moves to `Escalated To Insurer` after insurer escalation.
+- Response progress reaches `5 / 5`.
+
+Fallback:
+
+- If the incident route is opened before analysis, use `Open threat analysis`.
+- If an action is already complete, continue to the next action.
+
+## 4:05-4:50 - Insurance Assessment
+
+Click path: `Continue to insurance assessment` -> `Assess eligibility`
+
+Narration:
+
+> The prototype compiles measurable loss categories for human insurer review. It never approves or pays a claim automatically.
+
+Expected result:
+
+- Total claimed loss: `A$15,000`.
+- Estimated eligible amount: `A$12,000`.
+- Claim status: `Eligible for insurer review`.
+- Raw status remains `ELIGIBLE_FOR_REVIEW`.
+
+Fallback:
+
+- If the claim page is opened before analysis, click `Open threat analysis`.
+- If the claim has already been assessed, the stored in-memory result reloads on refresh.
+
+## 4:50-5:00 - Close and Reset
+
+Click path: left navigation `Reset demo` -> confirm.
+
+Narration:
+
+> CreatorTrust Shield does not claim perfect deepfake detection. It combines a trusted creator registry with simulated AI evidence to help creators detect, respond, recover, and substantiate insured loss.
+
+Expected result:
+
+- App returns to dashboard.
+- Scan, incidents, mitigation actions, and claim assessment are cleared.
+- Seeded creator registry remains available.

@@ -15,6 +15,11 @@ def analyse(finding_id: str) -> Incident:
             status_code=404,
             detail="Run the monitoring scan before analysing this finding",
         ) from error
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail="Finding not found in seeded demo scenarios",
+        ) from error
 
 
 @router.get("/{incident_id}", response_model=Incident)

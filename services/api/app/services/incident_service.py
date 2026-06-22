@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from app.models.domain import ActionResponse, Incident
+from app.services.data_store import get_seed_findings
 from app.services.demo_state import state
 from app.services.mock_deepfake_model import analyse_scenario
 
@@ -16,6 +17,9 @@ ACTION_MESSAGES = {
 def analyse_finding(finding_id: str) -> Incident:
     finding = state.findings.get(finding_id)
     if finding is None:
+        seed_finding_ids = {finding.id for finding in get_seed_findings()}
+        if finding_id not in seed_finding_ids:
+            raise ValueError(finding_id)
         raise KeyError(finding_id)
 
     analysis = analyse_scenario(finding_id, finding.scenario_id)

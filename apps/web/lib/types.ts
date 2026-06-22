@@ -125,3 +125,7 @@ export interface ClaimAssessment {
   explanation: string;
   assessed_at: string;
 }
+
+export interface ClaimState {
+  assessment: ClaimAssessment | null;
+}

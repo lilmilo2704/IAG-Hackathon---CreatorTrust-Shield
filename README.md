@@ -4,7 +4,7 @@ A runnable hackathon prototype for creator identity protection, simulated deepfa
 
 ## Included vertical slice
 
-The repository already demonstrates:
+The repository demonstrates:
 
 1. A fictional verified creator and trusted registry.
 2. Official social accounts, sponsors, and registered media.
@@ -15,17 +15,17 @@ The repository already demonstrates:
 7. Incident evidence and mitigation actions.
 8. Claim-loss entry and `ELIGIBLE_FOR_REVIEW` assessment.
 
-No real scraping, embeddings, AI inference, platform integration, or claim approval is performed.
+No real scraping, embeddings, AI inference, platform integration, takedown, or claim approval is performed.
 
-## Repository structure
+## Repository Structure
 
 ```text
 creatortrust-shield-starter/
-├── AGENTS.md
-├── docs/
-├── scripts/
-├── apps/web/          # Next.js frontend
-└── services/api/      # FastAPI backend
++-- AGENTS.md
++-- docs/
++-- scripts/
++-- apps/web/          # Next.js frontend
++-- services/api/      # FastAPI backend
 ```
 
 ## Prerequisites
@@ -35,31 +35,34 @@ creatortrust-shield-starter/
 - Python 3.11 or newer
 - Git
 
-## One-time setup — Windows PowerShell
+## One-Time Setup - Windows PowerShell
 
 From the repository root:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
-./scripts/setup.ps1
+.\scripts\setup.ps1
 ```
 
-## One-time setup — macOS/Linux
+## One-Time Setup - macOS/Linux
 
 ```bash
 chmod +x scripts/setup.sh scripts/dev.sh
 ./scripts/setup.sh
 ```
 
-## Start the prototype — Windows
+## Start The Prototype - Windows
+
+From the repository root:
 
 ```powershell
-./scripts/dev.ps1
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\start-all.ps1
 ```
 
 This opens separate frontend and backend PowerShell windows.
 
-## Start manually
+## Start Manually
 
 Terminal 1:
 
@@ -78,7 +81,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## macOS/Linux development
+## macOS/Linux Development
 
 ```bash
 ./scripts/dev.sh
@@ -102,34 +105,28 @@ cd services/api
 pytest
 ```
 
-## Demo path
+## Demo Path
 
-1. Open **Registry** to establish the trusted source of truth.
-2. Open **Monitoring** and click **Run monitoring scan**.
-3. Select **Fake crypto sponsorship**.
-4. Run simulated analysis.
-5. Review registry evidence and conceptual AI evidence.
-6. Open the incident response view.
-7. Demonstrate mitigation actions.
-8. Open claim assessment and enter financial losses.
-9. Show the result: **Eligible for insurer review**.
+1. Open **Dashboard** to establish the protected creator identity.
+2. Open **Trusted registry** to show the registered source of truth.
+3. Open **Monitoring** and click **Run monitoring scan**.
+4. Select the fake sponsorship finding.
+5. Run simulated analysis.
+6. Review registry evidence and conceptual AI evidence.
+7. Open the incident response view.
+8. Demonstrate mitigation actions.
+9. Open claim assessment and review financial losses.
+10. Show the result: **Eligible for insurer review**.
+11. Reset the demo.
 
-See `docs/DEMO_SCRIPT.md` for a presentation script and `docs/CODEX_PROMPTS.md` for the next safe Codex tasks.
+See `docs/DEMO_SCRIPT.md` for a five-minute presentation script and `docs/DEMO_CHECKLIST.md` for startup and fallback steps.
 
-### Windows frontend recovery
+## Windows Frontend Recovery
 
 If `npm install` fails or the frontend reports `'next' is not recognized`, run this from the repository root:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
-./scripts/repair-web.ps1
-./scripts/dev.ps1
-```
-
-### Start everything
-From project root, paste as below:
-
-cd C:\D\UTS-TestFest-Hackathon\IAG
-
-Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\repair-web.ps1
 .\scripts\start-all.ps1
+```

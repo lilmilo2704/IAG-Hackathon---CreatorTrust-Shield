@@ -1,0 +1,177 @@
+{
+  "phase": "after-hardening",
+  "capturedAt": "2026-06-22T18:21:59.466Z",
+  "routes": [
+    {
+      "viewport": "1440x900",
+      "route": "/dashboard",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2684
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/registry",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2399
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/monitoring",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2461
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/analysis/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2536
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/incidents/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 3488
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/claims/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2157
+    },
+    {
+      "viewport": "1280x720",
+      "route": "/dashboard",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2684
+    },
+    {
+      "viewport": "1280x720",
+      "route": "/registry",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2399
+    },
+    {
+      "viewport": "1280x720",
+      "route": "/monitoring",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2461
+    },
+    {
+      "viewport": "1280x720",
+      "route": "/analysis/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2536
+    },
+    {
+      "viewport": "1280x720",
+      "route": "/incidents/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 3488
+    },
+    {
+      "viewport": "1280x720",
+      "route": "/claims/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2157
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/dashboard",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2302
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/registry",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2021
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/monitoring",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2082
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/analysis/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2158
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/incidents/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 3110
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/claims/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 1776
+    },
+    {
+      "viewport": "390x844",
+      "route": "/dashboard",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2302
+    },
+    {
+      "viewport": "390x844",
+      "route": "/registry",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2021
+    },
+    {
+      "viewport": "390x844",
+      "route": "/monitoring",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2082
+    },
+    {
+      "viewport": "390x844",
+      "route": "/analysis/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 2158
+    },
+    {
+      "viewport": "390x844",
+      "route": "/incidents/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 3110
+    },
+    {
+      "viewport": "390x844",
+      "route": "/claims/finding-fake-sponsorship",
+      "status": 200,
+      "title": "CreatorTrust Shield",
+      "textLength": 1776
+    }
+  ],
+  "console": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

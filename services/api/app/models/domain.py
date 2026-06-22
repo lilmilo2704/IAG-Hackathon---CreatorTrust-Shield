@@ -114,7 +114,7 @@ class Incident(BaseModel):
     estimated_reach: int
     estimated_financial_impact: int
     recommended_actions: list[str]
-    completed_actions: list[str] = []
+    completed_actions: list[str] = Field(default_factory=list)
     status: Literal["OPEN", "MITIGATION_IN_PROGRESS", "ESCALATED_TO_INSURER"] = "OPEN"
 
 
@@ -155,3 +155,7 @@ class ClaimAssessment(BaseModel):
     ]
     explanation: str
     assessed_at: datetime
+
+
+class ClaimState(BaseModel):
+    assessment: ClaimAssessment | None = None
