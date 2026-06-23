@@ -32,6 +32,11 @@ async function run() {
 
   await step("dashboard", () => page.goto(`${baseUrl}/dashboard`, { waitUntil: "networkidle" }));
   await step("registry", () => page.goto(`${baseUrl}/registry`, { waitUntil: "networkidle" }));
+  await step("register content", async () => {
+    await page.getByPlaceholder(/privacy settings/i).fill("Trace Journey Original");
+    await page.getByRole("button", { name: /register content/i }).click();
+    await page.getByText(/registered with simulated SHA-256/i).waitFor({ timeout: 5000 });
+  });
   await step("monitoring", () => page.goto(`${baseUrl}/monitoring`, { waitUntil: "networkidle" }));
   await step("run scan", async () => {
     await page.getByRole("button", { name: /run.*scan/i }).click();
@@ -53,16 +58,9 @@ async function run() {
     await page.getByRole("button", { name: /generate evidence package/i }).click();
     await page.getByText(/Evidence package generated/i).waitFor({ timeout: 5000 });
   });
-  await step("claim", async () => {
-    await page.getByRole("link", { name: /continue to insurance assessment/i }).click();
-    await page.waitForURL("**/claims/finding-fake-sponsorship");
-  });
-  await step("assess", async () => {
-    await page.getByRole("button", { name: /assess eligibility/i }).click();
-    await page.getByText(/Eligible for insurer review/i).waitFor({ timeout: 5000 });
-  });
-  await step("reload claim", async () => {
-    await page.reload({ waitUntil: "networkidle" });
+  await step("creator advisory", async () => {
+    await page.getByRole("button", { name: /prepare creator advisory/i }).click();
+    await page.getByText(/Creator advisory prepared/i).waitFor({ timeout: 5000 });
   });
 
   console.log(JSON.stringify(events, null, 2));

@@ -5,14 +5,14 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import claims, creators, demo, health, incidents, monitoring
+from app.routers import creators, demo, health, incidents, monitoring
 
 app = FastAPI(
     title="CreatorTrust Shield Prototype API",
     version="0.1.0",
     description=(
         "Deterministic mock services for the CreatorTrust Shield hackathon prototype. "
-        "No real AI inference, internet monitoring, or claim approval is performed."
+        "No real AI inference, internet monitoring, file storage, or takedown is performed."
     ),
 )
 
@@ -33,7 +33,6 @@ app.include_router(health.router, prefix=PREFIX)
 app.include_router(creators.router, prefix=PREFIX)
 app.include_router(monitoring.router, prefix=PREFIX)
 app.include_router(incidents.router, prefix=PREFIX)
-app.include_router(claims.router, prefix=PREFIX)
 app.include_router(demo.router, prefix=PREFIX)
 
 
@@ -42,5 +41,5 @@ def root() -> dict[str, str]:
     return {
         "name": "CreatorTrust Shield Prototype API",
         "docs": "/docs",
-        "disclosure": "All detection, monitoring, and insurance outputs are simulated.",
+        "disclosure": "All detection, monitoring, fingerprinting, upload, and response outputs are simulated.",
     }

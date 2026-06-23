@@ -1,21 +1,21 @@
-# CreatorTrust Shield Starter Pack
+# CreatorTrust Shield
 
-A runnable hackathon prototype for creator identity protection, simulated deepfake detection, incident response, and cyber-insurance claim review.
+A runnable hackathon prototype for protecting a content creator's internet identity with a trusted registry, original-content registration, simulated monitoring, simulated AI analysis, and incident response.
 
-## Included vertical slice
+## Included Vertical Slice
 
 The repository demonstrates:
 
 1. A fictional verified creator and trusted registry.
 2. Official social accounts, sponsors, and registered media.
-3. Simulated SHA-256, video/audio fingerprints, and identity references.
-4. A deterministic monitoring scan with four findings.
-5. Registry comparison plus simulated AI deepfake analysis.
-6. Four classifications: authentic, unauthorized reupload, suspicious, and likely deepfake.
-7. Incident evidence and mitigation actions.
-8. Claim-loss entry and `ELIGIBLE_FOR_REVIEW` assessment.
+3. Metadata-only registration for new original content.
+4. Simulated SHA-256, video/audio fingerprints, and identity references.
+5. A deterministic monitoring scan with four findings.
+6. Registry comparison plus simulated AI deepfake analysis.
+7. Four classifications: authentic, unauthorized reupload, suspicious, and likely deepfake.
+8. Incident evidence and creator identity response actions.
 
-No real scraping, embeddings, AI inference, platform integration, takedown, or claim approval is performed.
+No real scraping, embeddings, AI inference, file storage, platform integration, takedown, payment, or insurance claim workflow is performed.
 
 ## Repository Structure
 
@@ -44,13 +44,6 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\setup.ps1
 ```
 
-## One-Time Setup - macOS/Linux
-
-```bash
-chmod +x scripts/setup.sh scripts/dev.sh
-./scripts/setup.sh
-```
-
 ## Start The Prototype - Windows
 
 From the repository root:
@@ -60,7 +53,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\start-all.ps1
 ```
 
-This opens separate frontend and backend PowerShell windows.
+Open `http://localhost:3000/dashboard`.
 
 ## Start Manually
 
@@ -77,14 +70,6 @@ Terminal 2:
 ```powershell
 cd apps/web
 npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## macOS/Linux Development
-
-```bash
-./scripts/dev.sh
 ```
 
 ## Checks
@@ -109,15 +94,14 @@ pytest
 
 1. Open **Dashboard** to establish the protected creator identity.
 2. Open **Trusted registry** to show the registered source of truth.
-3. Open **Monitoring** and click **Run monitoring scan**.
-4. Select the fake sponsorship finding.
-5. Run simulated analysis.
-6. Review registry evidence and conceptual AI evidence.
-7. Open the incident response view.
-8. Demonstrate mitigation actions.
-9. Open claim assessment and review financial losses.
-10. Show the result: **Eligible for insurer review**.
-11. Reset the demo.
+3. Register original content metadata and show generated simulated fingerprints.
+4. Open **Monitoring** and click **Run monitoring scan**.
+5. Select the fake sponsorship finding.
+6. Run simulated analysis.
+7. Review registry evidence and conceptual AI evidence.
+8. Open the incident response view.
+9. Demonstrate identity response actions.
+10. Reset the demo.
 
 See `docs/DEMO_SCRIPT.md` for a five-minute presentation script and `docs/DEMO_CHECKLIST.md` for startup and fallback steps.
 

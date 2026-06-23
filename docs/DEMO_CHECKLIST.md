@@ -2,13 +2,14 @@
 
 ## Startup
 
-- From repository root, start backend and frontend:
+From repository root:
 
 ```powershell
+Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\start-all.ps1
 ```
 
-- Manual backend fallback:
+Manual backend fallback:
 
 ```powershell
 cd services/api
@@ -16,7 +17,7 @@ cd services/api
 fastapi dev app/main.py --port 8000
 ```
 
-- Manual frontend fallback:
+Manual frontend fallback:
 
 ```powershell
 cd apps/web
@@ -43,7 +44,7 @@ Expected:
 
 - Click `Reset demo` in the left navigation.
 - Confirm the dialog.
-- Expected: dashboard opens and previous scan, incident, action, and claim state is cleared.
+- Expected: dashboard opens and uploaded demo content, scan, analysis, incident, and action state are cleared.
 - API fallback:
 
 ```powershell
@@ -61,18 +62,16 @@ Invoke-RestMethod -Method Post http://localhost:8000/api/v1/demo/reset
 
 ## Primary Click Path
 
-1. Dashboard
-2. Trusted registry
-3. Monitoring
-4. Run monitoring scan
-5. Fake sponsorship finding -> Analyse finding
-6. Run CreatorTrust analysis
-7. Open incident response
-8. Complete all five mitigation actions
-9. Continue to insurance assessment
-10. Assess eligibility
-11. Show `Eligible for insurer review`
-12. Reset demo
+1. Dashboard.
+2. Trusted registry.
+3. Register original content metadata.
+4. Monitoring.
+5. Run monitoring scan.
+6. Fake sponsorship finding -> Analyse finding.
+7. Run CreatorTrust analysis.
+8. Open incident response.
+9. Complete all five identity response actions.
+10. Reset demo.
 
 ## Expected Deterministic Results
 
@@ -83,23 +82,11 @@ Invoke-RestMethod -Method Post http://localhost:8000/api/v1/demo/reset
 | Fake sponsorship | `LIKELY_DEEPFAKE` | `CRITICAL` |
 | Similar username | `SUSPICIOUS` | `MEDIUM` |
 
-Critical fake-sponsorship claim:
-
-- Claimed loss: `A$15,000`
-- Estimated eligible amount: `A$12,000`
-- Status: `ELIGIBLE_FOR_REVIEW`
-
 ## Backup Screenshots
 
-- Current audit screenshots are stored under:
-  - `artifacts/ui-audit/after-hardening/`
-- If the live browser fails, use the latest `after` screenshots to explain:
-  - dashboard;
-  - registry;
-  - monitoring;
-  - analysis;
-  - incident response;
-  - claim assessment.
+Current audit screenshots are stored under:
+
+- `artifacts/ui-audit/identity-pivot/`
 
 ## Validation Commands
 
@@ -119,15 +106,6 @@ cd services/api
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Functional browser/API verifier:
-
-```powershell
-cd artifacts/ui-audit/tools
-npm install --no-audit --no-fund
-node verify-functional-journey.mjs
-node trace-journey.mjs
-```
-
 ## Recovery Steps
 
 - API unavailable:
@@ -142,6 +120,5 @@ node trace-journey.mjs
 - Direct route opened too early:
   - Analysis page can load scan state and retry.
   - Incident page links back to analysis or monitoring.
-  - Claim page links back to threat analysis.
 - Unknown route:
   - Use the app not-found screen to return to dashboard.

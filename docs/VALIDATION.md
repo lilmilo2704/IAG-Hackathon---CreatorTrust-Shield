@@ -1,63 +1,30 @@
-# Starter Pack Validation
+# Validation
 
-Validated on 23 June 2026 before packaging.
+## Required Commands
 
-## Backend
+Frontend:
 
-Command:
-
-```bash
-cd services/api
-pytest -q
-```
-
-Result:
-
-```text
-4 passed
-```
-
-Covered behavior:
-
-- health endpoint;
-- seeded creator registry;
-- monitoring scan;
-- critical fake-sponsorship analysis;
-- claim result remains `ELIGIBLE_FOR_REVIEW` rather than automatic approval.
-
-## Frontend
-
-Commands:
-
-```bash
+```powershell
 cd apps/web
 npm run typecheck
 npm test
 npm run build
-npm audit --audit-level=moderate
 ```
 
-Results:
+Backend:
 
-```text
-TypeScript: passed
-Unit tests: 2 passed
-Next.js production build: passed
-npm audit: 0 known vulnerabilities
+```powershell
+cd services/api
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-## Routes produced by the build
+## What Validation Covers
 
-```text
-/
-/dashboard
-/registry
-/monitoring
-/analysis/[id]
-/incidents/[id]
-/claims/[id]
-```
+- TypeScript route and component correctness.
+- Presentation helper tests for classifications, risk levels, and currency formatting.
+- Backend health, creator registry, content registration, deterministic monitoring, deterministic analysis, idempotent actions, creator advisory action, and reset behavior.
+- Production Next.js build.
 
-## Important limitation
+## What Validation Does Not Cover
 
-This validation confirms that the prepared code, contracts, tests, and production build work. It does not validate real monitoring, AI inference, fingerprint generation, platform actions, or insurance underwriting because those capabilities are intentionally simulated for the hackathon prototype.
+The prototype does not validate real monitoring, AI inference, fingerprint generation, platform actions, file storage, or identity matching because those capabilities are intentionally simulated for the hackathon prototype.

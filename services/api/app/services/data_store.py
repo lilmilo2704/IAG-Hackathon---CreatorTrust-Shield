@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from app.models.domain import Creator, MonitoringFinding, RegisteredContent
+from app.services.demo_state import state
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -24,7 +25,8 @@ def get_registered_content(creator_id: str) -> list[RegisteredContent]:
         RegisteredContent.model_validate(item)
         for item in _load_json("registered_content.json")
     ]
-    return [item for item in content if item.creator_id == creator_id]
+    uploaded = [item for item in state.registered_content if item.creator_id == creator_id]
+    return [item for item in content if item.creator_id == creator_id] + uploaded
 
 
 def get_seed_findings() -> list[MonitoringFinding]:

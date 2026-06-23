@@ -25,7 +25,6 @@ const navigation = [
   { href: "/monitoring", label: "Monitoring", short: "Monitor", icon: Radar },
   { href: "/analysis/finding-fake-sponsorship", label: "Threat analysis", short: "Analysis", icon: ShieldHalf },
   { href: "/incidents/finding-fake-sponsorship", label: "Incident response", short: "Incident", icon: FileWarning },
-  { href: "/claims/finding-fake-sponsorship", label: "Insurance assessment", short: "Claim", icon: ShieldCheck },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -70,7 +69,7 @@ function Brand() {
       </div>
       <div>
         <div className="font-bold tracking-tight text-white">CreatorTrust Shield</div>
-        <div className="text-xs font-semibold text-cyan-200">Cyber-risk + insurance demo</div>
+        <div className="text-xs font-semibold text-cyan-200">Internet identity protection</div>
       </div>
     </div>
   );
@@ -134,7 +133,7 @@ export function Sidebar() {
               <BellDot className="h-4 w-4" /> Prototype mode
             </div>
             <p className="mt-2 text-xs leading-4 text-slate-400">
-              Monitoring, fingerprints, AI evidence, external actions, and claim outcomes are deterministic simulations.
+              Uploads, fingerprints, monitoring, AI evidence, and response actions are deterministic simulations.
             </p>
           </div>
           {message && <div role="status" aria-live="polite" className="rounded-lg border border-white/10 bg-white/8 px-3 py-2 text-xs text-slate-300">{message}</div>}
@@ -195,7 +194,7 @@ export function Sidebar() {
       {confirmReset && (
         <ConfirmationDialog
           title="Reset demo state?"
-          description="This clears in-memory scan, analysis, mitigation, and claim progress while keeping the seeded registry and scenario data."
+          description="This clears uploaded demo content, scan, analysis, and mitigation progress while keeping the seeded creator profile and scenarios."
           confirmLabel="Reset demo"
           working={resetting}
           onCancel={() => setConfirmReset(false)}

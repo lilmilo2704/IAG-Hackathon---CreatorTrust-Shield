@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   FileDown,
   Gavel,
-  HandCoins,
   Megaphone,
   ShieldAlert,
 } from "lucide-react";
@@ -31,15 +30,15 @@ import {
   Timeline,
 } from "@/components/ui";
 import { api } from "@/lib/api";
-import { currency, humanize } from "@/lib/presentation";
+import { humanize } from "@/lib/presentation";
 import type { Incident } from "@/lib/types";
 
 const actions = [
-  ["evidence-package", "Generate evidence package", "Compile registry, AI, and financial evidence.", FileDown],
+  ["evidence-package", "Generate evidence package", "Compile registry, AI, and identity evidence.", FileDown],
   ["takedown-request", "Prepare takedown request", "Create a platform-ready dispute packet for the suspicious content.", Gavel],
   ["notify-sponsor", "Prepare sponsor notification", "Generate a sponsor-facing notice for brand misuse.", Megaphone],
   ["incident-response", "Start incident response", "Open the mitigation workflow for creator communications and tracking.", BellRing],
-  ["escalate-insurer", "Escalate to insurer", "Mark the incident ready for insurance specialist review.", HandCoins],
+  ["publish-advisory", "Prepare creator advisory", "Draft a public clarification for audiences and official channels.", ShieldAlert],
 ] as const;
 
 export default function IncidentPage() {
@@ -97,10 +96,10 @@ export default function IncidentPage() {
         complete: incident.completed_actions.length > 0,
       },
       {
-        title: "Insurance review",
-        description: "Escalate verified financial loss for eligibility assessment.",
-        meta: incident.completed_actions.includes("escalate-insurer") ? "Escalated" : "Pending",
-        complete: incident.completed_actions.includes("escalate-insurer"),
+        title: "Creator advisory",
+        description: "Prepare an official clarification for audiences and affected partners.",
+        meta: incident.completed_actions.includes("publish-advisory") ? "Prepared" : "Pending",
+        complete: incident.completed_actions.includes("publish-advisory"),
       },
     ];
   }, [incident]);
@@ -135,7 +134,7 @@ export default function IncidentPage() {
         breadcrumb="Dashboard / Threat analysis / Incident response"
         eyebrow="Incident response"
         title={incident.finding.content_title}
-        description="Evidence-backed response workflow for suspicious creator identity abuse. External takedown, sponsor, and insurer actions are simulated and visibly tracked."
+        description="Evidence-backed response workflow for suspicious creator identity abuse. External takedown, sponsor, and public-advisory actions are simulated and visibly tracked."
         actions={
           <>
             <ClassificationBadge classification={incident.analysis.classification} />
@@ -148,9 +147,9 @@ export default function IncidentPage() {
       {feedback && <Card className="border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">{feedback}</Card>}
 
       <div className="metric-grid">
-        <MetricCard icon={<ShieldAlert className="h-5 w-5" />} label="Incident status" value={humanize(incident.status)} detail="Updated by demonstration response actions" tone={incident.status === "ESCALATED_TO_INSURER" ? "emerald" : "amber"} />
-        <MetricCard icon={<AlertTriangle className="h-5 w-5" />} label="Estimated exposure" value={incident.estimated_reach.toLocaleString()} detail="Potential audience reach" tone="red" />
-        <MetricCard icon={<HandCoins className="h-5 w-5" />} label="Estimated financial impact" value={currency(incident.estimated_financial_impact)} detail="Demo impact estimate" tone="cyan" />
+        <MetricCard icon={<ShieldAlert className="h-5 w-5" />} label="Incident status" value={humanize(incident.status)} detail="Updated by demonstration response actions" tone={incident.status === "CREATOR_REVIEW_READY" ? "emerald" : "amber"} />
+        <MetricCard icon={<AlertTriangle className="h-5 w-5" />} label="Potential reach" value={incident.estimated_reach.toLocaleString()} detail="Estimated audience exposure" tone="red" />
+        <MetricCard icon={<ShieldAlert className="h-5 w-5" />} label="Identity signals" value={`${incident.analysis.face_match}% / ${incident.analysis.voice_match}%`} detail="Face and voice representation signals" tone="cyan" />
         <MetricCard icon={<CheckCircle2 className="h-5 w-5" />} label="Response actions" value={`${incident.completed_actions.length} / ${actions.length}`} detail="Simulated workflow completion" tone="indigo" />
       </div>
 
@@ -158,7 +157,7 @@ export default function IncidentPage() {
         <Card className="p-6">
           <SectionHeading
             title="Incident summary"
-            description="The incident combines suspicious-content details, registry evidence, AI evidence, severity, and estimated loss."
+            description="The incident combines suspicious-content details, registry evidence, AI evidence, severity, and identity-abuse context."
           />
           <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
             <div className="flex justify-between gap-4"><span className="text-slate-500">Platform</span><span className="font-semibold text-slate-950">{incident.finding.platform}</span></div>
@@ -168,19 +167,19 @@ export default function IncidentPage() {
             <div className="flex justify-between gap-4"><span className="text-slate-500">Sponsor validation</span><span className="font-semibold text-slate-950">{incident.analysis.sponsorship_valid ? "Registered sponsor" : "Unregistered sponsor"}</span></div>
           </div>
           <div className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900">
-            Takedown, sponsor notification, evidence package, and insurer escalation are workflow demonstrations only. No external request is sent.
+            Takedown, sponsor notification, evidence package, and creator advisory are workflow demonstrations only. No external request is sent.
           </div>
         </Card>
 
         <Card className="p-6">
-          <SectionHeading title="Incident timeline" description="A clear chain from detection to analysis, mitigation, and insurance review." />
+          <SectionHeading title="Incident timeline" description="A clear chain from detection to analysis, mitigation, and creator communication." />
           <Timeline items={timelineItems} />
         </Card>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
         <Card className="p-6">
-          <SectionHeading title="Evidence package preview" description="Key evidence carried forward into mitigation and insurance review." />
+          <SectionHeading title="Evidence package preview" description="Key evidence carried forward into mitigation and platform dispute support." />
           <div className="space-y-3">
             {[...incident.analysis.registry_evidence.slice(0, 3), ...incident.analysis.ai_evidence.slice(0, 2)].map((item) => (
               <EvidenceRow key={item.label} item={item} />
@@ -191,7 +190,7 @@ export default function IncidentPage() {
         <Card className="p-6">
           <SectionHeading
             title="Recommended actions"
-            description="These recommendations support takedown, sponsor communication, creator response, and insurer-review readiness."
+            description="These recommendations support takedown, sponsor communication, creator response, and audience clarification."
             actions={<StatusBadge tone="cyan">Human-led workflow</StatusBadge>}
           />
           <div className="space-y-4">
@@ -208,7 +207,7 @@ export default function IncidentPage() {
       <Card className="p-6">
         <SectionHeading
           title="Mitigation support"
-          description="Buttons visibly update this prototype workflow and do not perform external platform, sponsor, or insurer delivery."
+          description="Buttons visibly update this prototype workflow and do not perform external platform, sponsor, or public delivery."
         />
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
           {actions.map(([name, label, description, Icon]) => {
@@ -230,8 +229,8 @@ export default function IncidentPage() {
           })}
         </div>
         <div className="mt-6 flex justify-end">
-          <Link href={`/claims/${id}`} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-700">
-            Continue to insurance assessment <ArrowRight className="h-4 w-4" />
+          <Link href="/monitoring" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-700">
+            Return to monitoring queue <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </Card>

@@ -1,7 +1,5 @@
 import type {
-  ClaimAssessment,
-  ClaimState,
-  ClaimLosses,
+  ContentRegistrationRequest,
   Creator,
   Incident,
   MonitoringFinding,
@@ -33,6 +31,11 @@ export const api = {
   creator: (id: string) => request<Creator>(`/creators/${id}`),
   content: (id: string) =>
     request<RegisteredContent[]>(`/creators/${id}/content`),
+  registerContent: (id: string, content: ContentRegistrationRequest) =>
+    request<RegisteredContent>(`/creators/${id}/content`, {
+      method: "POST",
+      body: JSON.stringify(content),
+    }),
   scan: () => request<MonitoringFinding[]>("/monitoring/scan", { method: "POST" }),
   findings: () => request<MonitoringFinding[]>("/monitoring/findings"),
   analyse: (findingId: string) =>
@@ -44,14 +47,5 @@ export const api = {
       `/incidents/${incidentId}/actions/${actionName}`,
       { method: "POST" },
     ),
-  assessClaim: (incidentId: string, losses: ClaimLosses) =>
-    request<ClaimAssessment>("/claims/assess", {
-      method: "POST",
-      body: JSON.stringify({ incident_id: incidentId, losses }),
-    }),
-  claim: (incidentId: string) =>
-    request<ClaimAssessment>(`/claims/${incidentId}`),
-  claimState: (incidentId: string) =>
-    request<ClaimState>(`/claims/${incidentId}/state`),
   reset: () => request<{ status: string }>("/demo/reset", { method: "POST" }),
 };

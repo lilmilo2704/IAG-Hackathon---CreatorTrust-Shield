@@ -35,10 +35,3 @@ export function currency(value: number): string {
     maximumFractionDigits: 0,
   }).format(value);
 }
-
-export function claimStatusLabel(status: string): string {
-  if (status === "ELIGIBLE_FOR_REVIEW") {
-    return "Eligible for insurer review";
-  }
-  return humanize(status);
-}

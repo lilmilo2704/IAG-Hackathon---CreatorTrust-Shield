@@ -1,6 +1,6 @@
-# CreatorTrust Shield — Codex Instructions
+# CreatorTrust Shield - Codex Instructions
 
-## Read first
+## Read First
 
 Before changing code, read:
 
@@ -9,48 +9,47 @@ Before changing code, read:
 3. `docs/API_CONTRACTS.md`
 4. This file
 
-## Product invariant
+## Product Invariant
 
-CreatorTrust Shield is **not** a standalone “upload a video and detect a deepfake” tool.
+CreatorTrust Shield is not a standalone "upload a video and detect a deepfake" tool.
 
 The prototype must preserve this workflow:
 
-Creator registration → trusted creator registry → simulated fingerprinting → simulated public-platform monitoring → suspicious-content discovery → registry comparison + conceptual AI analysis → authenticity/risk classification → incident response → insurance eligibility assessment.
+Creator registration -> trusted creator registry -> original-content upload and metadata registration -> simulated fingerprinting -> simulated public-platform monitoring -> suspicious-content discovery -> registry comparison + conceptual AI analysis -> authenticity/risk classification -> incident response and creator identity protection actions.
 
-## Prototype constraints
+## Prototype Constraints
 
 - This is a hackathon demonstration prototype.
 - Deepfake model outputs are simulated and deterministic.
 - Monitoring findings are local seeded data, not live scraping.
+- Uploaded content is metadata-only demo state; no production file storage is implemented.
 - Fingerprints, face matches, and voice matches are simulated.
-- Takedown and sponsor-notification actions are workflow demonstrations only.
-- The strongest positive claim status is `ELIGIBLE_FOR_REVIEW`.
-- Never represent a claim as automatically approved or paid.
+- Takedown, sponsor-notification, and creator-advisory actions are workflow demonstrations only.
 - Do not silently replace the agreed workflow with a generic detector.
 - Keep all mock-service boundaries realistic enough that they can later be replaced.
 
-## Valid classifications
+## Valid Classifications
 
 - `AUTHENTIC`
 - `UNAUTHORIZED_REUPLOAD`
 - `SUSPICIOUS`
 - `LIKELY_DEEPFAKE`
 
-## Valid risk levels
+## Valid Risk Levels
 
 - `LOW`
 - `MEDIUM`
 - `HIGH`
 - `CRITICAL`
 
-## Technical direction
+## Technical Direction
 
 - Frontend: Next.js App Router, TypeScript, Tailwind CSS, Lucide icons.
 - Backend: FastAPI, Python, Pydantic.
 - Data: local JSON and deterministic in-memory demo state.
-- No database, authentication, cloud storage, crawler, or real ML inference in the initial prototype.
+- No database, authentication, cloud storage, crawler, payments, insurance claims, or real ML inference in the prototype.
 
-## Working method
+## Working Method
 
 Before editing:
 

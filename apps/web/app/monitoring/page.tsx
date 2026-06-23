@@ -33,7 +33,7 @@ import type { MonitoringFinding } from "@/lib/types";
 const scanSteps = [
   "Checking similar usernames and fake account patterns...",
   "Matching registered media against prepared reupload records...",
-  "Reviewing sponsor and announcement claims against the registry...",
+  "Reviewing sponsor and announcement statements against the registry...",
   "Scoring suspicious AI-generated content indicators...",
   "Prioritising findings for CreatorTrust analysis...",
 ];

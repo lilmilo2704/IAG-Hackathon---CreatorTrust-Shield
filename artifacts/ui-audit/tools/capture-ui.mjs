@@ -14,7 +14,6 @@ const routes = [
   ["/monitoring", "monitoring"],
   ["/analysis/finding-fake-sponsorship", "analysis-fake-sponsorship"],
   ["/incidents/finding-fake-sponsorship", "incident-fake-sponsorship"],
-  ["/claims/finding-fake-sponsorship", "claim-fake-sponsorship"],
 ];
 
 const viewports = [

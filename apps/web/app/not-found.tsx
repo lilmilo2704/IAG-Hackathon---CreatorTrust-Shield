@@ -13,7 +13,7 @@ export default function NotFound() {
           </div>
           <h1 className="mt-5 text-2xl font-bold text-slate-950">Prototype route not found</h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-            This demo only includes the registry, monitoring, analysis, incident response, and insurance assessment workflow.
+            This demo includes the creator registry, original-content vault, monitoring, analysis, and incident response workflow.
           </p>
           <Link href="/dashboard" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-bold text-white">
             <ArrowLeft className="h-4 w-4" />

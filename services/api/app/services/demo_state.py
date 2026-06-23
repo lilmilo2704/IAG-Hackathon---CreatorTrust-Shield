@@ -1,18 +1,18 @@
 from __future__ import annotations
 
-from app.models.domain import ClaimAssessment, Incident, MonitoringFinding
+from app.models.domain import Incident, MonitoringFinding, RegisteredContent
 
 
 class DemoState:
     def __init__(self) -> None:
         self.findings: dict[str, MonitoringFinding] = {}
         self.incidents: dict[str, Incident] = {}
-        self.claims: dict[str, ClaimAssessment] = {}
+        self.registered_content: list[RegisteredContent] = []
 
     def reset(self) -> None:
         self.findings.clear()
         self.incidents.clear()
-        self.claims.clear()
+        self.registered_content.clear()
 
 
 state = DemoState()

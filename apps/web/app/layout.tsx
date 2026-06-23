@@ -7,7 +7,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CreatorTrust Shield",
-  description: "Deepfake protection and cyber liability insurance prototype for content creators.",
+  description: "Internet identity protection prototype for content creators.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <header className="sticky top-0 z-20 hidden h-16 items-center justify-between border-b border-slate-200 bg-white/92 px-8 backdrop-blur lg:flex">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">CreatorTrust Shield</div>
-              <div className="text-sm font-semibold text-slate-800">Registry-led AI identity protection and cyber liability workflow</div>
+              <div className="text-sm font-semibold text-slate-800">Registry-led creator identity protection workflow</div>
             </div>
             <HealthStatus />
           </header>

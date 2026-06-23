@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Banknote, CircleAlert, FileVideo, Globe2, Radar, ShieldCheck, Siren, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, BadgeCheck, CircleAlert, FileVideo, Globe2, Radar, ShieldCheck, Siren, Sparkles, Users } from "lucide-react";
 import Link from "next/link";
 
 import {
@@ -12,7 +12,6 @@ import {
   StatusBadge,
   Timeline,
 } from "@/components/ui";
-import { currency } from "@/lib/presentation";
 import type { Classification, RiskLevel } from "@/lib/types";
 
 const findings: {
@@ -58,7 +57,7 @@ export default function DashboardPage() {
       <PageHeading
         eyebrow="Command centre"
         title="Creator identity risk dashboard"
-        description="A registry-led operating view for creator identity protection, simulated public-platform monitoring, evidence analysis, incident response, and insurer-review assessment."
+        description="A registry-led operating view for creator identity protection, original-content registration, simulated public-platform monitoring, evidence analysis, and incident response."
         actions={
           <Link href="/monitoring" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
             <Radar className="h-4 w-4" />
@@ -69,7 +68,7 @@ export default function DashboardPage() {
 
       <Card className="overflow-hidden">
         <div className="grid gap-0 lg:grid-cols-[1.15fr_.85fr]">
-          <div className="subtle-grid flex flex-col justify-between gap-8 bg-[#081424] p-6 text-white md:p-8">
+          <div className="aurora-panel flex flex-col justify-between gap-8 p-6 text-white md:p-8">
             <div className="flex flex-col gap-5 md:flex-row md:items-center">
               <div className="grid h-20 w-20 place-items-center rounded-xl bg-cyan-400/15 text-2xl font-bold text-cyan-100 ring-1 ring-cyan-300/20">
                 MC
@@ -95,14 +94,14 @@ export default function DashboardPage() {
                   Identity, sponsors, accounts, and original content are registered before public-platform monitoring begins.
                 </p>
               </div>
-              <div className="rounded-lg border border-red-300/25 bg-red-500/10 p-5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-red-100">
-                  <TrendingUp className="h-4 w-4" /> Active exposure
+              <div className="rounded-lg border border-violet-300/25 bg-violet-500/10 p-5 backdrop-blur">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-100">
+                  <Sparkles className="h-4 w-4" /> Identity watch
                 </div>
                 <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <div className="text-3xl font-bold">$15,000</div>
-                    <div className="mt-1 text-sm text-red-100">estimated impact in the critical fake-sponsorship scenario</div>
+                    <div className="text-3xl font-bold">Critical signal</div>
+                    <div className="mt-1 text-sm text-violet-100">fake sponsorship using cloned face and voice</div>
                   </div>
                   <Link href="/analysis/finding-fake-sponsorship" className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-bold text-slate-950">
                     Review threat <ArrowRight className="h-4 w-4" />
@@ -114,14 +113,14 @@ export default function DashboardPage() {
           <div className="p-6 md:p-8">
             <SectionHeading
               title="Demo workflow status"
-              description="The prototype demonstrates the full journey without real crawling, model inference, or automatic insurance approval."
+              description="The prototype demonstrates identity registration, content vaulting, monitoring, analysis, and response without real crawling or model inference."
             />
             <Timeline
               items={[
                 { title: "Creator registration", description: "Seeded MayaTech creator profile is verified.", complete: true },
                 { title: "Trusted registry", description: "Accounts, sponsors, content, and simulated fingerprints are available.", complete: true },
                 { title: "Monitoring scan", description: "Prepared findings are loaded deterministically.", complete: true },
-                { title: "Analysis and response", description: "Run a scenario to produce evidence, actions, and claim review.", complete: false },
+                { title: "Analysis and response", description: "Run a scenario to produce evidence and creator response actions.", complete: false },
               ]}
             />
           </div>
@@ -130,15 +129,15 @@ export default function DashboardPage() {
 
       <div className="metric-grid">
         <MetricCard icon={<Users className="h-5 w-5" />} label="Registered accounts" value="3" detail="YouTube, TikTok, Instagram" tone="cyan" />
-        <MetricCard icon={<FileVideo className="h-5 w-5" />} label="Original content" value="3" detail="SHA-256, video/audio fingerprints" />
+        <MetricCard icon={<FileVideo className="h-5 w-5" />} label="Original content" value="3+" detail="Register files and metadata in the vault" />
         <MetricCard icon={<Globe2 className="h-5 w-5" />} label="Monitoring coverage" value="6" detail="Account, content, sponsor, announcement, and AI-media checks" tone="slate" />
         <MetricCard icon={<Siren className="h-5 w-5" />} label="Active threats" value="3" detail="Medium to critical findings in prepared scan" tone="amber" />
       </div>
 
       <div className="metric-grid">
         <MetricCard icon={<CircleAlert className="h-5 w-5" />} label="Critical incidents" value="1" detail="Fake sponsorship using cloned identity" tone="red" />
-        <MetricCard icon={<Banknote className="h-5 w-5" />} label="Protected exposure" value={currency(15000)} detail="Estimated financial impact for critical scenario" tone="cyan" />
-        <MetricCard icon={<ShieldCheck className="h-5 w-5" />} label="Insurer review status" value="Ready" detail="Strongest positive outcome remains eligible for review" tone="emerald" />
+        <MetricCard icon={<FileVideo className="h-5 w-5" />} label="Content vault" value="Ready" detail="Upload originals and metadata before monitoring" tone="cyan" />
+        <MetricCard icon={<ShieldCheck className="h-5 w-5" />} label="Identity confidence" value="Verified" detail="Official accounts and creator references are registered" tone="emerald" />
         <MetricCard icon={<BadgeCheck className="h-5 w-5" />} label="Deterministic scenarios" value="4" detail="Authentic, reupload, suspicious, likely deepfake" />
       </div>
 

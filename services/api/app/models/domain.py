@@ -61,6 +61,25 @@ class RegisteredContent(BaseModel):
     audio_fingerprint: str | None = None
     face_reference_status: Literal["REGISTERED", "NOT_APPLICABLE"]
     voice_reference_status: Literal["REGISTERED", "NOT_APPLICABLE"]
+    description: str | None = None
+    rights_holder: str | None = None
+    campaign: str | None = None
+    tags: list[str] = Field(default_factory=list)
+    file_name: str | None = None
+    file_size: int | None = Field(default=None, ge=0)
+
+
+class ContentRegistrationRequest(BaseModel):
+    title: str = Field(min_length=2, max_length=120)
+    content_type: Literal["VIDEO", "IMAGE", "AUDIO"]
+    original_platform: str = Field(min_length=2, max_length=80)
+    source_url: str = Field(default="local-demo-upload")
+    description: str = Field(default="", max_length=400)
+    rights_holder: str = Field(default="MayaTech")
+    campaign: str = Field(default="Original creator archive", max_length=120)
+    tags: list[str] = Field(default_factory=list)
+    file_name: str | None = None
+    file_size: int | None = Field(default=None, ge=0)
 
 
 class MonitoringFinding(BaseModel):
@@ -112,10 +131,9 @@ class Incident(BaseModel):
     finding: MonitoringFinding
     analysis: AnalysisResult
     estimated_reach: int
-    estimated_financial_impact: int
     recommended_actions: list[str]
     completed_actions: list[str] = Field(default_factory=list)
-    status: Literal["OPEN", "MITIGATION_IN_PROGRESS", "ESCALATED_TO_INSURER"] = "OPEN"
+    status: Literal["OPEN", "MITIGATION_IN_PROGRESS", "CREATOR_REVIEW_READY"] = "OPEN"
 
 
 class ActionResponse(BaseModel):
@@ -124,38 +142,3 @@ class ActionResponse(BaseModel):
     status: str
     message: str
     completed_actions: list[str]
-
-
-class ClaimLosses(BaseModel):
-    lost_sponsorship: float = Field(default=0, ge=0)
-    demonetisation: float = Field(default=0, ge=0)
-    legal_costs: float = Field(default=0, ge=0)
-    takedown_costs: float = Field(default=0, ge=0)
-    investigation_costs: float = Field(default=0, ge=0)
-    crisis_communication: float = Field(default=0, ge=0)
-
-    @property
-    def total(self) -> float:
-        return sum(self.model_dump().values())
-
-
-class ClaimAssessmentRequest(BaseModel):
-    incident_id: str
-    losses: ClaimLosses
-
-
-class ClaimAssessment(BaseModel):
-    incident_id: str
-    incident_verified: bool
-    covered_event: str
-    claimed_loss: float
-    eligible_amount: float
-    claim_status: Literal[
-        "NOT_ELIGIBLE", "MORE_EVIDENCE_REQUIRED", "ELIGIBLE_FOR_REVIEW"
-    ]
-    explanation: str
-    assessed_at: datetime
-
-
-class ClaimState(BaseModel):
-    assessment: ClaimAssessment | None = None

@@ -10,7 +10,7 @@ ACTION_MESSAGES = {
     "takedown-request": "Platform takedown request prepared for demonstration.",
     "notify-sponsor": "Sponsor notification package prepared for demonstration.",
     "incident-response": "Incident response workflow started.",
-    "escalate-insurer": "Incident marked for insurer escalation.",
+    "publish-advisory": "Creator advisory prepared for demonstration.",
 }
 
 
@@ -30,13 +30,12 @@ def analyse_finding(finding_id: str) -> Incident:
         finding=finding,
         analysis=analysis,
         estimated_reach=385_000 if analysis.risk.value == "CRITICAL" else 28_000,
-        estimated_financial_impact=15_000 if analysis.risk.value == "CRITICAL" else 2_500,
         recommended_actions=[
             "Preserve the suspicious content and analysis evidence",
             "Prepare a platform takedown request",
             "Notify any impersonated or affected sponsor",
             "Publish a creator-approved clarification if required",
-            "Escalate verified financial loss for insurer review",
+            "Track the identity incident until public channels are corrected",
         ],
     )
     state.incidents[finding_id] = incident
@@ -57,8 +56,8 @@ def perform_action(incident_id: str, action_name: str) -> ActionResponse:
     if action_name not in incident.completed_actions:
         incident.completed_actions.append(action_name)
 
-    if action_name == "escalate-insurer":
-        incident.status = "ESCALATED_TO_INSURER"
+    if action_name == "publish-advisory":
+        incident.status = "CREATOR_REVIEW_READY"
     elif incident.completed_actions:
         incident.status = "MITIGATION_IN_PROGRESS"
 

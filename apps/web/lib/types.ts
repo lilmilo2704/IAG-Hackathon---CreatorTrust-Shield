@@ -46,6 +46,25 @@ export interface RegisteredContent {
   audio_fingerprint?: string;
   face_reference_status: "REGISTERED" | "NOT_APPLICABLE";
   voice_reference_status: "REGISTERED" | "NOT_APPLICABLE";
+  description?: string | null;
+  rights_holder?: string | null;
+  campaign?: string | null;
+  tags: string[];
+  file_name?: string | null;
+  file_size?: number | null;
+}
+
+export interface ContentRegistrationRequest {
+  title: string;
+  content_type: "VIDEO" | "IMAGE" | "AUDIO";
+  original_platform: string;
+  source_url?: string;
+  description?: string;
+  rights_holder?: string;
+  campaign?: string;
+  tags?: string[];
+  file_name?: string | null;
+  file_size?: number | null;
 }
 
 export interface MonitoringFinding {
@@ -97,35 +116,7 @@ export interface Incident {
   finding: MonitoringFinding;
   analysis: AnalysisResult;
   estimated_reach: number;
-  estimated_financial_impact: number;
   recommended_actions: string[];
   completed_actions: string[];
-  status: "OPEN" | "MITIGATION_IN_PROGRESS" | "ESCALATED_TO_INSURER";
-}
-
-export interface ClaimLosses {
-  lost_sponsorship: number;
-  demonetisation: number;
-  legal_costs: number;
-  takedown_costs: number;
-  investigation_costs: number;
-  crisis_communication: number;
-}
-
-export interface ClaimAssessment {
-  incident_id: string;
-  incident_verified: boolean;
-  covered_event: string;
-  claimed_loss: number;
-  eligible_amount: number;
-  claim_status:
-    | "NOT_ELIGIBLE"
-    | "MORE_EVIDENCE_REQUIRED"
-    | "ELIGIBLE_FOR_REVIEW";
-  explanation: string;
-  assessed_at: string;
-}
-
-export interface ClaimState {
-  assessment: ClaimAssessment | null;
+  status: "OPEN" | "MITIGATION_IN_PROGRESS" | "CREATOR_REVIEW_READY";
 }

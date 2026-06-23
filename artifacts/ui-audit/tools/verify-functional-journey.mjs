@@ -37,7 +37,7 @@ async function run() {
     browser: {},
     scenarios: {},
     actions: {},
-    claim: {},
+    content: {},
     reset: {},
   };
 
@@ -56,6 +56,17 @@ async function run() {
   await browser.close();
 
   await post("/demo/reset");
+  const registered = await post("/creators/creator-maya-chen/content", {
+    title: "Browser Verifier Original Upload",
+    content_type: "VIDEO",
+    original_platform: "Local upload",
+    description: "Metadata-only browser verifier registration.",
+    file_name: "browser-verifier.mp4",
+    file_size: 123456,
+    tags: ["verifier", "original"],
+  });
+  result.content.registered = Boolean(registered.sha256 && registered.video_fingerprint);
+  result.content.countAfterUpload = (await get("/creators/creator-maya-chen/content")).length;
   const scan = await post("/monitoring/scan");
   result.scenarios.scanCount = scan.length;
 
@@ -72,43 +83,26 @@ async function run() {
   const duplicateAction = await post("/incidents/finding-fake-sponsorship/actions/evidence-package");
   result.actions.idempotent = duplicateAction.completed_actions.length === 1;
 
-  const claim = await post("/claims/assess", {
-    incident_id: "finding-fake-sponsorship",
-    losses: {
-      lost_sponsorship: 9000,
-      demonetisation: 2500,
-      legal_costs: 2000,
-      takedown_costs: 500,
-      investigation_costs: 750,
-      crisis_communication: 250,
-    },
-  });
-  const storedClaim = await get("/claims/finding-fake-sponsorship");
-  result.claim = {
-    status: claim.claim_status,
-    eligibleAmount: claim.eligible_amount,
-    storedStatus: storedClaim.claim_status,
-    pass: claim.claim_status === "ELIGIBLE_FOR_REVIEW" && storedClaim.claim_status === "ELIGIBLE_FOR_REVIEW",
-  };
+  await post("/incidents/finding-fake-sponsorship/actions/publish-advisory");
+  const completedIncident = await get("/incidents/finding-fake-sponsorship");
+  result.actions.creatorReviewReady = completedIncident.status === "CREATOR_REVIEW_READY";
 
   await post("/demo/reset");
   const findingsAfterReset = await get("/monitoring/findings");
+  const contentAfterReset = await get("/creators/creator-maya-chen/content");
   result.reset.findingsCleared = findingsAfterReset.length === 0;
-  try {
-    await get("/claims/finding-fake-sponsorship");
-    result.reset.claimCleared = false;
-  } catch {
-    result.reset.claimCleared = true;
-  }
+  result.reset.uploadedContentCleared = contentAfterReset.length === 3;
 
   const passed =
     result.browser.outOfOrderAnalysisRecovered &&
     result.scenarios.scanCount === 4 &&
     Object.values(result.scenarios).filter((value) => typeof value === "object").every((value) => value.pass) &&
     result.actions.idempotent &&
-    result.claim.pass &&
+    result.actions.creatorReviewReady &&
+    result.content.registered &&
+    result.content.countAfterUpload === 4 &&
     result.reset.findingsCleared &&
-    result.reset.claimCleared;
+    result.reset.uploadedContentCleared;
 
   console.log(JSON.stringify({ passed, ...result }, null, 2));
   if (!passed) process.exitCode = 1;

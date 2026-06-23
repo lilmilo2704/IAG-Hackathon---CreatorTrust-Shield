@@ -1,46 +1,47 @@
 # Prototype Scope
 
-## Build now
+## Build Now
 
-- Trusted creator profile and registry
-- Official-account and sponsor records
-- Registered-media records
-- Simulated fingerprint and identity-reference values
-- Simulated platform monitoring
-- Four deterministic findings
-- Registry comparison
-- Simulated deepfake analysis
-- Authenticity and risk classification
-- Incident evidence and response workflow
-- Insurance loss entry and eligibility review
-- Demo reset support
+- Trusted creator profile and registry.
+- Official-account and sponsor records.
+- Original-content registration with user-entered metadata.
+- Metadata-only demo upload flow for video, image, and audio files.
+- Simulated SHA-256, video/audio fingerprints, and identity-reference values.
+- Simulated public-platform monitoring.
+- Four deterministic findings.
+- Registry comparison.
+- Simulated deepfake analysis.
+- Authenticity and risk classification.
+- Incident evidence and creator identity response workflow.
+- Demo reset support.
 
-## Do not build now
+## Do Not Build Now
 
-- Real deepfake model training or inference
-- Live social-platform crawling
-- Real face or voice embeddings
-- Real perceptual fingerprint algorithms
-- Production authentication
-- Supabase or another database
-- Automated takedown integrations
-- Sponsor email delivery
-- Underwriting engine
-- Automatic claim approval or payment
-- Production security, scaling, or regulatory implementation
+- Real deepfake model training or inference.
+- Live social-platform crawling.
+- Real face or voice embeddings.
+- Real perceptual fingerprint algorithms.
+- Production file storage.
+- Production authentication.
+- Supabase or another database.
+- Automated takedown integrations.
+- Sponsor email delivery.
+- Insurance claims, payments, underwriting, or financial-loss assessment.
+- Production security, scaling, or regulatory implementation.
 
-## Definition of done for the hackathon prototype
+## Definition Of Done For The Hackathon Prototype
 
-A presenter can reliably complete one end-to-end journey in under five minutes:
+A presenter can reliably complete one end-to-end identity-protection journey in under five minutes:
 
 ```text
 Trusted creator registry
-→ simulated scan
-→ critical fake-sponsorship finding
-→ simulated analysis
-→ evidence-backed incident
-→ mitigation workflow
-→ claim eligible for insurer review
+-> register original content metadata
+-> simulated scan
+-> critical fake-sponsorship finding
+-> simulated analysis
+-> evidence-backed incident
+-> creator identity response actions
+-> reset demo
 ```
 
 The same scenario must return the same scores every time.

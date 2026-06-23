@@ -6,13 +6,40 @@ Base URL: `http://localhost:8000/api/v1`
 
 `GET /health`
 
-## Creator registry
+Returns API health.
+
+## Creator Registry
+
+Seed creator ID: `creator-maya-chen`
 
 `GET /creators/{creator_id}`
 
+Returns the fictional verified creator profile, official accounts, and approved sponsors.
+
 `GET /creators/{creator_id}/content`
 
-Seed creator ID: `creator-maya-chen`
+Returns seeded original content plus any metadata-only content registered during the current in-memory demo session.
+
+`POST /creators/{creator_id}/content`
+
+Registers original content metadata and returns deterministic simulated fingerprint data. The prototype does not store binary files.
+
+Request example:
+
+```json
+{
+  "title": "Privacy Settings Walkthrough",
+  "content_type": "VIDEO",
+  "original_platform": "Local upload",
+  "source_url": "local-demo-upload",
+  "description": "Original tutorial registered during the demo.",
+  "rights_holder": "MayaTech",
+  "campaign": "Security basics",
+  "tags": ["privacy", "tutorial"],
+  "file_name": "privacy-settings.mp4",
+  "file_size": 48192000
+}
+```
 
 ## Monitoring
 
@@ -22,7 +49,9 @@ Returns the four seeded findings.
 
 `GET /monitoring/findings`
 
-## Analysis and incidents
+Returns the current in-memory monitoring findings.
+
+## Analysis And Incidents
 
 `POST /incidents/{finding_id}/analyse`
 
@@ -40,40 +69,10 @@ Supported demonstration action names:
 - `takedown-request`
 - `notify-sponsor`
 - `incident-response`
-- `escalate-insurer`
+- `publish-advisory`
 
-## Claims
-
-`GET /claims/{incident_id}`
-
-Returns the stored in-memory claim assessment, or `404` before assessment.
-
-`GET /claims/{incident_id}/state`
-
-Returns `{ "assessment": null }` before assessment or the stored in-memory assessment after assessment. This is used by the frontend to preserve normal navigation without treating an unassessed claim as an error.
-
-`POST /claims/assess`
-
-Request example:
-
-```json
-{
-  "incident_id": "finding-fake-sponsorship",
-  "losses": {
-    "lost_sponsorship": 9000,
-    "demonetisation": 2500,
-    "legal_costs": 2000,
-    "takedown_costs": 500,
-    "investigation_costs": 750,
-    "crisis_communication": 250
-  }
-}
-```
-
-The strongest positive result is `ELIGIBLE_FOR_REVIEW`.
-
-## Demo state
+## Demo State
 
 `POST /demo/reset`
 
-Clears in-memory scan, analysis, action, and claim state. Seed JSON remains unchanged.
+Clears uploaded demo content, scan, analysis, and action state. Seed JSON remains unchanged.
