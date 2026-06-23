@@ -114,3 +114,12 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\repair-web.ps1
 .\scripts\start-all.ps1
 ```
+
+# Design References
+
+These files are provided for visual analysis only.
+
+- Do not import them into the application.
+- Do not copy vendor or compiled CSS wholesale.
+- Extract design principles and create original CreatorTrust Shield components.
+- The Fly.io website and related stylesheet are inspiration references only.
