@@ -23,3 +23,8 @@ Thumbs.db
 
 # Generated demo files
 services/api/generated/
+
+# Playwright e2e output (deliverable screenshots live under docs/screenshots/)
+apps/web/e2e-screens/
+apps/web/test-results/
+apps/web/playwright-report/

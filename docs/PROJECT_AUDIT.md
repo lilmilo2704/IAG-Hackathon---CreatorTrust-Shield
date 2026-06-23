@@ -6,6 +6,59 @@
 
 ---
 
+## ADDENDUM — Transformation (23 June 2026, Opus 4.8, branch `main`)
+
+> The sections below this addendum are the original inspection-only audit of the
+> previous multi-route SaaS prototype and are retained for history. They describe
+> the **pre-transformation** app. The notes here describe the **current** state.
+
+**What changed.** The app was transformed into a single, deterministic, cinematic
+demonstration with the visual direction **"Editorial Cyber Observatory"**. The five
+required steps now live in one staged experience at `/`:
+
+```
+Register → Fingerprint → Monitor → Review → Report
+```
+
+**Runnable confirmation (this host, Windows 11, Node 24.14.1, Python 3.14.3):**
+
+- `services/api` backend: 8/8 pytest pass; serves on `:8000`.
+- `apps/web` frontend: `npm install` clean; typecheck clean; production build clean
+  (7 routes, no warnings); 4/4 vitest pass; serves on `:3000`.
+- **Real-browser verification (Playwright/Chromium):** the full journey was driven
+  **twice at 1440px and once at 390px** with **zero console errors and zero page
+  errors**. Screenshots in [screenshots/](screenshots/).
+
+**Key architectural change.** The demo is now **frontend-deterministic with a local
+fallback**: all stage data lives in [apps/web/lib/demo-data.ts](../apps/web/lib/demo-data.ts)
+and a client store [apps/web/lib/demo-store.tsx](../apps/web/lib/demo-store.tsx). The
+SHA-256 is computed for real in the browser via Web Crypto (with a deterministic
+fallback). The FastAPI backend remains intact and runnable, but the redesigned demo
+**does not require it** — it runs entirely on local data. Legacy routes
+(`/dashboard`, `/registry`, `/monitoring`, `/analysis/[id]`, `/incidents/[id]`)
+now redirect to `/`; their old components are preserved in the repo but unreferenced.
+
+**Nine required visual effects — all present:**
+
+| Effect | Location |
+|---|---|
+| Cyber Neon + Glassmorphism | `globals.css` `.glass`, neon `--monitoring/--fingerprint` tokens |
+| Gradient mesh backgrounds | `globals.css` `.mesh-bg`; `layout.tsx` |
+| Glass cards | `.glass`, `.glass-lit`, `.glass-strong` |
+| Animated monitoring radar | `components/radar.tsx` + `.radar-*` keyframes |
+| Animated workflow | `components/observatory.tsx` `Workflow` |
+| Threat severity cards | `components/observatory.tsx` `ThreatCard` + `.sev-*` |
+| Controlled glitch effects | `Glitch` + `.glitch` (hero, critical classification, suspicious preview) |
+| Spotlight hover | `Spotlight` + `.spotlight` (`--spot-x/--spot-y`) |
+| Scroll-driven storytelling | `Reveal` + `.reveal`; overview story sections |
+
+**Fixes made during QA:** Turbopack workspace-root warning silenced
+(`next.config.ts`); mobile sticky-header covered the radar (workflow made compact
+& horizontal, header pinned only on `lg`); findings auto-scroll into view when the
+scan resolves.
+
+---
+
 ## Executive Summary
 
 The CreatorTrust Shield prototype is **functionally complete** for the intended five-minute hackathon demonstration. Both services start and run. All eight backend tests pass. The frontend type-checks cleanly, all four unit tests pass, and the production build succeeds. A Playwright browser inspection at 1440 px, 1024 px, and 390 px confirmed that every demo route loads and every user action produces the expected deterministic result.

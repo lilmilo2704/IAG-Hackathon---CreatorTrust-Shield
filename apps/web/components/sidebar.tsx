@@ -110,11 +110,11 @@ export function Sidebar() {
         <div className="mt-4 rounded-lg border border-white/10 bg-white/6 p-3">
           <div className="flex items-center gap-3">
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-cyan-400/15 text-sm font-bold text-cyan-100 ring-1 ring-cyan-300/20">
-              MC
+              LB
             </div>
             <div>
-              <div className="text-sm font-bold">Maya Chen</div>
-              <div className="text-xs text-slate-400">MayaTech protected creator</div>
+              <div className="text-sm font-bold">Le Bong</div>
+              <div className="text-xs text-slate-400">Le Bong protected creator</div>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ export function Sidebar() {
             </div>
             <div className="mt-auto space-y-4 pt-8">
               <div className="rounded-lg border border-white/10 bg-white/6 p-4 text-xs leading-5 text-slate-300">
-                Maya Chen / MayaTech. Prototype data only.
+                Le Bong. Prototype data only.
               </div>
               <Button onClick={() => setConfirmReset(true)} className="w-full bg-white text-slate-950 hover:bg-slate-100" aria-label="Reset demo state">
                 <RotateCcw className="h-4 w-4" /> Reset demo
